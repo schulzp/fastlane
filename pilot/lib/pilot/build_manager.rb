@@ -597,7 +597,7 @@ module Pilot
 
     def update_localized_build_review_for_lang(build, localization, locale, info)
       attributes = {}
-      attributes[:whatsNew] = self.class.sanitize_changelog(info[:whats_new]) if info.key?(:whats_new)
+      attributes[:whatsNew] = self.class.sanitize_changelog(info[:whats_new].dup) if info.key?(:whats_new)
 
       if localization
         Spaceship::ConnectAPI.patch_beta_build_localizations(localization_id: localization.id, attributes: attributes)
